@@ -110,7 +110,7 @@ add(
   "cinema mealtable resort",
   "Use a wrapping grid for a collection or a keyboard-scrollable rail for a preview. Center sparse artwork when scale matters.",
   "const [rail,set]=useState(false)",
-  `<><UI.Button aria-pressed={rail} onClick={()=>set(!rail)}>Horizontal rail</UI.Button><UI.ResponsiveShelf mode={rail?"rail":"grid"} label="Albums" sparse="center" minTileWidth={116}>{["cover","dawn"].map(name=><img key={name} alt={name+" album"} style={{maxWidth:"100%",borderRadius:10}} src={"./"+name+".svg"}/>)}</UI.ResponsiveShelf></>`,
+  `<><UI.Button aria-pressed={rail} onClick={()=>set(!rail)}>Horizontal rail</UI.Button><UI.ResponsiveShelf mode={rail?"rail":"grid"} label="Albums" sparse="center" minTileWidth={116}>{["cover","dawn"].map(name=><img key={name} alt={name+" album"} style={{maxWidth:"100%",borderRadius:10}} src={name==="cover"?"./cover.svg":"./dawn.svg"}/>)}</UI.ResponsiveShelf></>`,
   `<button class="ply-btn" aria-pressed="false">Horizontal rail</button><div data-ply-shelf role="region" aria-label="Albums" data-sparse="center" style="--ply-shelf-min:116px"><img src="./cover.svg" style="max-width:100%" alt="Cover album"><img src="./dawn.svg" style="max-width:100%" alt="Dawn album"></div>`,
   'root.querySelector("button").onclick=e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));root.querySelector("[data-ply-shelf]").dataset.mode=on?"rail":"grid"}',
 );

@@ -2515,7 +2515,7 @@
         "react",
         "html"
       ],
-      "react": "import * as UI from \"@davekilljoy/plyui/react\"\nimport \"@davekilljoy/plyui/styles.css\"\nimport { useState } from \"react\"\nexport default function Example() {\n  const [rail, set] = useState(false)\n  return (\n    <>\n      <UI.Button aria-pressed={rail} onClick={() => set(!rail)}>\n        Horizontal rail\n      </UI.Button>\n      <UI.ResponsiveShelf\n        mode={rail ? \"rail\" : \"grid\"}\n        label=\"Albums\"\n        sparse=\"center\"\n        minTileWidth={116}\n      >\n        {[\"cover\", \"dawn\"].map((name) => (\n          <img\n            key={name}\n            alt={name + \" album\"}\n            style={{ maxWidth: \"100%\", borderRadius: 10 }}\n            src={\"./\" + name + \".svg\"}\n          />\n        ))}\n      </UI.ResponsiveShelf>\n    </>\n  )\n}\n"
+      "react": "import * as UI from \"@davekilljoy/plyui/react\"\nimport \"@davekilljoy/plyui/styles.css\"\nimport { useState } from \"react\"\nexport default function Example() {\n  const [rail, set] = useState(false)\n  return (\n    <>\n      <UI.Button aria-pressed={rail} onClick={() => set(!rail)}>\n        Horizontal rail\n      </UI.Button>\n      <UI.ResponsiveShelf\n        mode={rail ? \"rail\" : \"grid\"}\n        label=\"Albums\"\n        sparse=\"center\"\n        minTileWidth={116}\n      >\n        {[\"cover\", \"dawn\"].map((name) => (\n          <img\n            key={name}\n            alt={name + \" album\"}\n            style={{ maxWidth: \"100%\", borderRadius: 10 }}\n            src={name === \"cover\" ? \"./cover.svg\" : \"./dawn.svg\"}\n          />\n        ))}\n      </UI.ResponsiveShelf>\n    </>\n  )\n}\n"
     },
     {
       "id": "async-boundary",
