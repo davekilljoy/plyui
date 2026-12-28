@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dive",
+    "title": "After Rain",
+    "artist": "The Overlook",
+    "album": "Vistas",
+    "seconds": 32
+  },
+  {
+    "id": "bloom",
+    "title": "Amber Steps",
+    "artist": "Copper Pines",
+    "album": "Morning",
+    "seconds": 36
+  },
+  {
+    "id": "migration",
+    "title": "Transit",
+    "artist": "Soft Raster",
+    "album": "Signs",
+    "seconds": 27
+  },
+  {
+    "id": "awake",
+    "title": "Daybreak",
+    "artist": "The Overlook",
+    "album": "Upstream",
+    "seconds": 30
+  },
+  {
+    "id": "spaces",
+    "title": "Perihelion",
+    "artist": "Small Moons",
+    "album": "Night",
+    "seconds": 35
+  }
+]

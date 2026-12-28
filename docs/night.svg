@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="540" viewBox="0 0 1440 540">
+<defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#111835"/><stop offset=".58" stop-color="#476ca2"/><stop offset="1" stop-color="#90d7cb"/></linearGradient>
+<linearGradient id="beam" x1="0" x2=".12" y1="1" y2="0"><stop stop-color="#83edda"/><stop offset=".3" stop-color="#72c6d7" stop-opacity=".53"/><stop offset="1" stop-color="#6b79ca" stop-opacity="0"/></linearGradient>
+<filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3"/></filter>
+<pattern id="stars" width="272" height="184" patternUnits="userSpaceOnUse"><g fill="#dffcf8"><circle cx="34" cy="81" r="1.3"/><circle cx="206" cy="155" r="1.2"/><circle cx="98" cy="17" r="1"/><circle cx="113" cy="132" r="1.6"/><circle cx="224" cy="39" r="1.1"/><circle cx="182" cy="64" r="1"/></g></pattern></defs>
+<path fill="url(#night)" d="M0 0H1440V540H0z"/>
+<path fill="url(#stars)" d="M0 0H1440V270H0z"/>
+<path fill="url(#beam)" d="M0 126Q326 9 646 182T1440 68V0H0"/>
+<path fill="url(#beam)" opacity=".57" d="M0 266Q421 300 832 120T1440 259V0H0"/>
+<circle cx="564" cy="161" r="80" fill="#eff8dc"/>
+<path d="M0 124l175 97 76-16 123 56 125-18 125 62 47-24 70 8 158-88 53 14 87-15 163-92 145 113 93-61v253H0" fill="#435f83"/>
+<path d="M0 231l121-31 136 63 52 2 87 46 131-95 37 23 94 57 40 4 141-76 60-72 68 47 41 6 113 44 94-22 134 37 91-22v147H0" fill="#283c60"/>
+<path d="M749 273l89-51 61-70 68 47 41 6 70 32-93-23-20 8-59-46-54 96 11-58-26 27-13-4zm-304 1 82-58 103 65-76-29-29-24-24 38 4-18" fill="#a5c8d4"/>
+<path d="M0 320h1440v220H0z" fill="#6996b0"/>
+<path d="M0 334h1440v206H0z" fill="#537698"/>
+<path d="M431 324h230l-99 6 45 3-79 5 121 6-109 3 70 10-96 7 88 6-103 11 130 10-149 9 121 13-91 13 43 22-132-25 94-10-106-14 104-8-91-9 89-13-52-6 90-8-59-12 66-4-49-6z" fill="#b1d5d6"/>
+<path d="M0 168l203 80 96 49 193 34-313 23 131 24 106 56 274 64 72 42H0m1440-370-147 49-166 51-145 17-118 48 246 13-95 19-54 38-196 52-48 83h723" fill="#152742"/>
+<path fill="#10192e" d="M0 260l223 102 49 30 202 75 78 73H0m1440-252-150 23-200 93-124 26-188 110h662"/>
+<path d="M0 0H1440V540H0z" filter="url(#f)" opacity=".21"/>
+</svg>

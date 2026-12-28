@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Keep the exact CSS bytes used by the published browser bundle.
+src/*.css -text
+*.png binary
+*.jpg binary

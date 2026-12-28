@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Movie Night · Ply HTML</title>
+    <link rel="stylesheet" href="../../dist/styles.css" />
+    <link rel="stylesheet" href="cinema.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+      .cinema .cn-switch [aria-pressed="true"] {
+        background: var(--ply-solid);
+        color: var(--ply-on-solid);
+      }
+      .cn-switch button {
+        min-width: 84px;
+      }
+      .cn-actions:has([data-open="true"]) #shuffle {
+        display: none;
+      }
+      .cinema [hidden] {
+        display: none !important;
+      }
+      .cinema .ply-fit-grid[data-arrangement="empty"] {
+        display: grid;
+        place-items: center;
+      }
+      .cinema .ply-artwork-actions .ply-btn {
+        height: 36px;
+        width: 36px;
+        padding: 0;
+      }
+      .cinema .cn-actions {
+        --ply-hit: 36px;
+      }
+      .cinema dialog {
+        color: inherit;
+        background: var(--ply-panel);
+        border: 1px solid var(--ply-line);
+        border-radius: 18px;
+        padding: 20px;
+        max-width: 85vw;
+      }
+      .cinema dialog::backdrop {
+        background: #0009;
+      }
+      #poster {
+        height: min(45dvh, 390px);
+        display: block;
+        margin: auto;
+        border-radius: 10px;
+      }
+      .cinema h2 {
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        justify-content: space-between;
+        margin: 0 0 16px;
+      }
+    </style>
+  </head>
+  <body class="ply" data-theme="dark">
+    <div class="cinema" data-ply-stack data-ply-viewport data-immersive>
+      <nav aria-label="Movie night" class="cn-switch" data-ply-dock="top">
+        <button class="ply-btn" id="saved" aria-pressed="false">Saved</button
+        ><button class="ply-btn" id="suggest" aria-pressed="true">
+          Suggest
+        </button>
+      </nav>
+      <main class="cn-stage" aria-label="Movie choices">
+        <div
+          data-ply-collection
+          data-ply-adaptive='[{"name":"wide","minWidth":760,"minAspect":1.14,"maxAspect":2.6}]'
+        >
+          <div
+            data-state="ready"
+            data-ply-grid
+            data-fit="balanced"
+            data-gap="14"
+          ></div>
+          <p data-state="empty" role="status" hidden>
+            Save a suggestion to start your collection.
+            <button class="ply-btn" id="discover">Browse suggestions</button>
+          </p>
+        </div>
+      </main>
+      <div
+        class="cn-tray"
+        data-ply-dock-group
+        role="group"
+        aria-label="Movie controls"
+      >
+        <div class="cn-actions" data-ply-dock="bottom">
+          <button id="shuffle" class="ply-btn" data-kind="quiet">
+            Shuffle
+          </button>
+          <div data-ply-composer>
+            <button class="ply-btn" data-kind="solid" data-open>
+              Set a mood
+            </button>
+            <form hidden>
+              <button class="ply-btn" type="button" data-close>Close</button
+              ><textarea
+                rows="1"
+                aria-label="Movie mood"
+                placeholder="Try ocean or space…"
+              ></textarea
+              ><button type="submit" class="ply-btn" data-kind="solid">
+                Pick
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <dialog data-surface="movie" aria-labelledby="title">
+        <h2>
+          <span id="title"></span
+          ><button
+            type="button"
+            class="ply-btn"
+            data-back
+            aria-label="Close details"
+          >
+            Close
+          </button>
+        </h2>
+        <img id="poster" alt="" />
+      </dialog>
+    </div>
+    <script src="../../dist/ply.global.js"></script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        grid = $("[data-ply-grid]"),
+        params = new URLSearchParams(location.search);
+      document.body.dataset.motion = params.get("motion") || "on";
+      document.body.dataset.plySize = params.get("size") || "md";
+      const films = [
+        ["robot", "Forest Circuit", "forest"],
+        ["luca", "Baylight", "ocean"],
+        ["coco", "Echo Fair", "music"],
+        ["dragon", "Skyward", "adventure"],
+        ["wall", "Starlane", "space"],
+        ["nemo", "Deep Blue", "ocean"],
+        ["rat", "The Little Kitchen", "food"],
+        ["toy", "Moon Patrol", "space"],
+      ];
+      const saved = new Set(["wall", "nemo"]);
+      let tracking = false,
+        picks = films.slice(0, 4);
+      const motion = Ply.LayoutGroup(grid);
+      function render() {
+        const list = tracking
+          ? Ply.collectionRows(films, { filter: (f) => saved.has(f[0]) }).items
+          : picks;
+        $("#saved").setAttribute("aria-pressed", String(tracking));
+        $("#suggest").setAttribute("aria-pressed", String(!tracking));
+        $(".cn-tray").hidden = tracking;
+        grid.parentElement.dataset.count = String(list.length);
+        motion.update(() =>
+          grid.replaceChildren(
+            ...list.map(([id, title]) => {
+              const card = document.createElement("article");
+              card.dataset.plyArtwork = "";
+              card.dataset.plyLayout = id;
+              card.dataset.glow = "ambient";
+              card.innerHTML =
+                '<img><button class="ply-artwork-open" data-push="movie"></button><div class="ply-artwork-actions"><button data-ply-overlay data-icon><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button></div>';
+              const img = card.querySelector("img"),
+                [open, save] = card.querySelectorAll("button");
+              img.src = "assets/cinema/" + id + ".svg";
+              img.alt = title;
+              open.setAttribute("aria-label", title);
+              open.onclick = () => {
+                $("#title").textContent = title;
+                $("#poster").src = img.src;
+              };
+              function update() {
+                const active = saved.has(id);
+                save.setAttribute(
+                  "aria-label",
+                  (active ? "Unsave " : "Save ") + title,
+                );
+                save.setAttribute("aria-pressed", String(active));
+                save.firstChild.setAttribute(
+                  "fill",
+                  active ? "currentColor" : "none",
+                );
+              }
+              save.dataset.plyToggle = "";
+              Ply.ToggleAction(save, grid, () => $("#saved"));
+              save.addEventListener("ply:toggle", () => {
+                saved.has(id) ? saved.delete(id) : saved.add(id);
+                update();
+                if (tracking) {
+                  render();
+                }
+              });
+              update();
+              return card;
+            }),
+          ),
+        );
+      }
+      function deal(mood = "") {
+        const ranked = [...films.slice(4), ...films.slice(0, 4)];
+        films.splice(0, films.length, ...ranked);
+        const score = (f) =>
+          f.join(" ").toLowerCase().includes(mood.toLowerCase());
+        picks = ranked
+          .sort((a, b) => Number(score(b)) - Number(score(a)))
+          .slice(0, 4);
+        render();
+      }
+      $("#discover").onclick = () => {
+        $("#suggest").click();
+        $("#suggest").focus();
+      };
+      $("#saved").onclick = () => {
+        tracking = true;
+        render();
+      };
+      $("#suggest").onclick = () => {
+        tracking = false;
+        render();
+      };
+      $("#shuffle").onclick = () => deal();
+      document.addEventListener("ply:send", (e) => deal(e.detail));
+      document.addEventListener("ply:layout", (e) => {
+        const wide = e.detail.layout === "wide";
+        grid.dataset.fit = params.get("fit") || (wide ? "fill" : "balanced");
+        grid.dataset.gap = wide ? "24" : "14";
+      });
+      render();
+      const dispose = Ply.mount(document);
+    </script>
+  </body>
+</html>

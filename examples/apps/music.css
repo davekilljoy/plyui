@@ -1,0 +1,231 @@
+.still {
+  --ply-accent: #ffad7d;
+  --ply-inset: #272727;
+  --ply-line: #494543;
+  --ply-panel: #36332f;
+  --ply-muted: #b7b2ad;
+  background:
+    radial-gradient(
+      ellipse 61% 82% at 22% 36%,
+      #624638 0%,
+      #302623 44%,
+      transparent 88%
+    ),
+    #151514;
+  min-height: 100dvh;
+  padding: 0 6% 24px;
+}
+.still header {
+  height: 88px;
+  justify-content: space-between;
+}
+.still header .grow {
+  font-weight: 630;
+  font-size: 27px;
+  letter-spacing: -0.055em;
+}
+.still header .grow svg,
+.still .cap,
+.still [aria-pressed="true"],
+.song[aria-current="true"] {
+  color: var(--ply-accent);
+}
+.still header .muted {
+  font-size: 13px;
+}
+.deck {
+  max-width: 1130px;
+  margin: clamp(20px, 5.2vh, 76px) auto 36px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 9%;
+  align-items: center;
+}
+.still .ply-transition {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  box-shadow:
+    0 28px 70px #0006,
+    0 1px 1px #fff2;
+}
+.sleeve .line {
+  margin-top: 22px;
+  font-size: 13px;
+  position: relative;
+}
+.still h1 {
+  font-size: clamp(36px, 4.4vw, 62px);
+  letter-spacing: -0.055em;
+  line-height: 1.07;
+  margin: 10px 0 7px;
+}
+.transport p {
+  font-size: 19px;
+  color: #cdc5bd;
+}
+.still .ply-field {
+  font-size: 0;
+  gap: 0;
+}
+.still .ply-range {
+  background-size: 100% 4px;
+}
+.still .ply-range::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--ply-accent);
+  border: none;
+}
+.still .ply-btn[data-icon] {
+  border-radius: 50%;
+  font-size: 19px;
+}
+.seek {
+  margin: 13px 0 6px;
+}
+.seek .line {
+  font-size: 12px;
+  margin-top: -6px;
+}
+.controls {
+  justify-content: space-between;
+  padding: 0 3%;
+}
+.controls .ply-btn:first-child,
+.controls .ply-btn:last-child {
+  font-size: 16px;
+}
+.still .play[data-kind] {
+  height: 66px;
+  width: 66px;
+  font-size: 23px;
+  background: #fff8ef;
+  color: #221c19;
+  box-shadow: 0 4px 20px #0003;
+}
+.play svg.lucide-play {
+  margin-left: 4px;
+}
+.queue {
+  border-top: 1px solid #ffffff1c;
+  padding-top: 22px;
+  justify-content: space-between;
+  margin: 26px 0 14px;
+}
+.volume {
+  gap: 0;
+}
+.volume .ply-field {
+  width: 86px;
+}
+.volume .ply-range {
+  --ply-accent: #dbd8d3;
+}
+.volume .ply-btn[data-icon] {
+  font-size: 15px;
+}
+.song {
+  width: 100%;
+  padding: 8px 14px;
+  gap: 15px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 12px;
+}
+.song:hover {
+  background: #ffffff0a;
+}
+.song[aria-current="true"] {
+  background: #ffc7a213;
+}
+.song img {
+  width: 45px;
+  height: 45px;
+  border-radius: 6px;
+}
+.song small,
+.song .num {
+  display: block;
+  font-size: 12px;
+  color: var(--ply-muted);
+  font-weight: 420;
+}
+.song .num:first-child {
+  min-width: 20px;
+}
+.song svg {
+  color: var(--ply-accent);
+  font-size: 16px;
+}
+.still footer {
+  text-align: center;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .deck {
+    gap: 6%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .still {
+    padding-inline: 4%;
+  }
+  .volume .ply-field {
+    width: 65px;
+  }
+}
+@media (max-width: 760px) {
+  .still {
+    padding: 0 6% 20px;
+    background: radial-gradient(ellipse 90% 52% at 20% 12%, #624638, #171515);
+  }
+  .still header {
+    height: 70px;
+  }
+  .still header .grow {
+    font-size: 23px;
+  }
+  .deck {
+    max-width: 440px;
+    display: block;
+    margin: 10px auto 26px;
+  }
+  .sleeve .line {
+    display: none;
+  }
+  .transport {
+    margin-top: 26px;
+  }
+  .still h1 {
+    margin: 6px 0 4px;
+    font-size: 36px;
+  }
+  .transport p {
+    font-size: 17px;
+  }
+  .seek {
+    margin: 3px 0 0;
+  }
+  .controls {
+    padding: 0;
+  }
+  .queue {
+    padding-top: 14px;
+    margin: 22px 0 8px;
+  }
+  .song {
+    gap: 10px;
+    padding: 9px;
+  }
+  .still .play[data-kind] {
+    height: 60px;
+    width: 60px;
+  }
+}
+@media (max-width: 355px) {
+  .volume .ply-field {
+    display: none;
+  }
+}
+.still .controls{margin:0;max-width:100%;width:100%;flex-wrap:nowrap}
+.still .transport-keys{flex-wrap:nowrap;gap:clamp(6px,3vw,35px)}

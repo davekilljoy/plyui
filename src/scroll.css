@@ -1,0 +1,247 @@
+.ply-scroll-area,
+.ply-scroll-window,
+.ply-scroll-viewport {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ply-scroll-area,
+.ply-scroll-native {
+  --ply-scroll-start: 0;
+  --ply-scroll-end: 0;
+  --ply-scroll-progress: 0;
+  --ply-scroll-direction: to bottom;
+}
+.ply-scroll-area {
+  isolation: isolate;
+  overflow: clip;
+}
+.ply-scroll-window,
+.ply-scroll-viewport {
+  flex: 1 1 auto;
+  position: relative;
+}
+.ply-scroll-window {
+  isolation: isolate;
+}
+.ply-scroll-viewport {
+  overflow: auto;
+  scroll-padding: var(--ply-edge-size, 12px);
+}
+.ply .ply-scroll-viewport:focus-visible,
+.ply .ply-scroll-native:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.ply-scroll-content {
+  flex: none;
+  display: flow-root;
+}
+.ply-scroll-area[data-axis="horizontal"] {
+  --ply-scroll-direction: to right;
+}
+.ply-scroll-area[data-axis="horizontal"]:dir(rtl) {
+  --ply-scroll-direction: to left;
+}
+.ply-scroll-area[data-axis="horizontal"]
+  > .ply-scroll-window
+  > .ply-scroll-viewport
+  > .ply-scroll-content {
+  display: flex;
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+.ply-scroll-native {
+  --ply-edge-size: 12px;
+  --ply-edge-start: 0.85;
+  --ply-edge-end: 0.85;
+}
+.ply-scroll-native,
+.ply-scroll-viewport[data-mask="true"] {
+  --ply-scroll-mask: linear-gradient(
+    var(--ply-scroll-direction),
+    rgb(0 0 0 / calc(1 - var(--ply-scroll-start) * var(--ply-edge-start))),
+    black min(45%, var(--ply-edge-size)),
+    black max(55%, 100% - var(--ply-edge-size)),
+    rgb(0 0 0 / calc(1 - var(--ply-scroll-end) * var(--ply-edge-end)))
+  );
+  -webkit-mask-image: var(--ply-scroll-mask);
+  mask-image: var(--ply-scroll-mask);
+}
+.ply-scroll-effect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  --edge-color: var(--ply-scroll-surface, var(--ply-panel));
+}
+.ply-scroll-effect::before,
+.ply-scroll-effect::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: min(45%, var(--ply-edge-size));
+  background: linear-gradient(
+    var(--edge-direction),
+    var(--edge-color),
+    transparent
+  );
+}
+.ply-scroll-effect::before {
+  inset-block-start: 0;
+  --edge-direction: to bottom;
+  opacity: calc(var(--ply-scroll-start) * var(--ply-edge-start));
+}
+.ply-scroll-effect::after {
+  inset-block-end: 0;
+  --edge-direction: to top;
+  opacity: calc(var(--ply-scroll-end) * var(--ply-edge-end));
+}
+[data-axis="horizontal"] > .ply-scroll-window > .ply-scroll-effect::before,
+[data-axis="horizontal"] > .ply-scroll-window > .ply-scroll-effect::after {
+  inset: auto;
+  inset-block: 0;
+  block-size: auto;
+  inline-size: min(45%, var(--ply-edge-size));
+}
+[data-axis="horizontal"] > .ply-scroll-window > .ply-scroll-effect::before {
+  inset-inline-start: 0;
+  --edge-direction: to right;
+}
+[data-axis="horizontal"] > .ply-scroll-window > .ply-scroll-effect::after {
+  inset-inline-end: 0;
+  --edge-direction: to left;
+}
+[data-axis="horizontal"]:dir(rtl)
+  > .ply-scroll-window
+  > .ply-scroll-effect::before {
+  --edge-direction: to left;
+}
+[data-axis="horizontal"]:dir(rtl)
+  > .ply-scroll-window
+  > .ply-scroll-effect::after {
+  --edge-direction: to right;
+}
+.ply-scroll-effect[data-treatment="shadow"] {
+  --edge-color: rgb(0 0 0 / 0.14);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))
+  and (mask-image: linear-gradient(black, transparent)) {
+  .ply-scroll-effect[data-treatment="blur"]::before,
+  .ply-scroll-effect[data-treatment="blur"]::after {
+    background: linear-gradient(
+      var(--edge-direction),
+      var(--edge-color),
+      transparent 60%
+    );
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    mask-image: linear-gradient(var(--edge-direction), black, transparent);
+  }
+}
+.ply-scroll-dock {
+  --amount: calc(var(--ply-scroll-start) * var(--ply-dock-strength));
+  --edge-direction: to bottom;
+  --shift: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  flex: none;
+  isolation: isolate;
+  padding: 9px 12px;
+  min-width: 0;
+}
+.ply-scroll-dock[data-side="end"] {
+  --amount: calc(var(--ply-scroll-end) * var(--ply-dock-strength));
+  --edge-direction: to top;
+  --shift: -1px;
+}
+.ply-scroll-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--ply-scroll-surface, var(--ply-panel));
+  box-shadow: 0 var(--shift) var(--ply-line);
+  opacity: var(--amount);
+}
+.ply-scroll-dock[data-treatment="gradient"]::before {
+  background: linear-gradient(
+    var(--edge-direction),
+    transparent,
+    var(--ply-scroll-surface, var(--ply-panel))
+  );
+}
+.ply-scroll-dock[data-treatment="blur"]::before {
+  background: color-mix(
+    in srgb,
+    var(--ply-scroll-surface, var(--ply-panel)) 78%,
+    transparent
+  );
+  -webkit-backdrop-filter: blur(calc(12px * var(--amount)));
+  backdrop-filter: blur(calc(12px * var(--amount)));
+}
+.ply-scroll-title,
+.ply-scroll-compact {
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  opacity: var(--ply-scroll-start);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateY(calc(6px * (1 - var(--ply-scroll-start))));
+}
+.ply-scroll-title {
+  font-size: 26px;
+  line-height: 36px;
+  padding-inline: 12px;
+  opacity: calc(1 - var(--ply-scroll-start));
+  transform: scale(calc(1 - 0.12 * var(--ply-scroll-start)));
+  transform-origin: left center;
+}
+.ply-scroll-progress {
+  height: 2px;
+  flex: none;
+  background: currentColor;
+  transform: scaleX(var(--ply-scroll-progress));
+  transform-origin: left;
+}
+.ply-scroll-progress:dir(rtl),
+.ply-scroll-title:dir(rtl) {
+  transform-origin: right;
+}
+[data-overflow="false"] > .ply-scroll-progress {
+  visibility: hidden;
+}
+[data-motion="off"] :is(.ply-scroll-title, .ply-scroll-compact) {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ply-scroll-title,
+  .ply-scroll-compact {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .ply-scroll-effect {
+    display: none;
+  }
+  .ply-scroll-native,
+  .ply-scroll-viewport[data-mask="true"] {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .ply-scroll-progress {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .ply-scroll-dock {
+    outline: 1px solid CanvasText;
+  }
+}

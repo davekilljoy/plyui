@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cinema",
+    "name": "Movie Night",
+    "category": "Immersive cinema",
+    "description": "Shuffle four picks, set a mood and track movies in a private demo session. Uses sample titles without connecting to your watch history.",
+    "theme": "dark"
+  },
+  {
+    "id": "gridiron",
+    "name": "Gridiron",
+    "category": "Dynasty football",
+    "description": "Manage a mock dynasty team, swap starters, scout players, compare trade packages and run a rookie draft. All league data and ratings are simulated.",
+    "theme": "light"
+  },
+  {
+    "id": "cellar",
+    "name": "Cellar",
+    "category": "Whisky ledger",
+    "description": "Browse tasting notes, add bottles from a local sample and compare twelve flavor axes.",
+    "theme": "dark"
+  },
+  {
+    "id": "mealtable",
+    "name": "Mealtable",
+    "category": "Meal planner",
+    "description": "Plan a week of dinners, scale ingredients and cook one step at a time.",
+    "theme": "light"
+  },
+  {
+    "id": "music",
+    "name": "Still",
+    "category": "Music",
+    "description": "Play original synth previews, seek through a track and save favorites.",
+    "theme": "dark"
+  },
+  {
+    "id": "calendar",
+    "name": "Tempo",
+    "category": "Calendar",
+    "description": "Switch between days and weeks, filter calendars and schedule an event.",
+    "theme": "light"
+  },
+  {
+    "id": "resort",
+    "name": "Cala Mar",
+    "category": "Resort",
+    "description": "Explore the island and add an experience to your stay.",
+    "theme": "light"
+  },
+  {
+    "id": "football",
+    "name": "Redzone",
+    "category": "Fantasy football",
+    "description": "Compare two lineups and inspect a player’s contribution.",
+    "theme": "dark"
+  },
+  {
+    "id": "harness",
+    "name": "Relay",
+    "category": "Agent harness",
+    "description": "Review a patch, inspect its files and decide whether to run a simulated test.",
+    "theme": "dark"
+  }
+]

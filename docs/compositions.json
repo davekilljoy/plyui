@@ -1,0 +1,397 @@
+[
+  {
+    "name": "ImmersiveGallery",
+    "experience": "immersive",
+    "examples": [
+      "cinema",
+      "resort"
+    ],
+    "primary_content": "A bounded set of images",
+    "primary_action": "Open a choice",
+    "composition": {
+      "viewport": "Contained",
+      "navigation": "Float in reserved rows. Overlay only over safe, noninteractive space.",
+      "density": "Quiet",
+      "hierarchy": "Use fill for discovery when emphasis is welcome. Use uniform for peers.",
+      "sparse_content": "Center one image with a width limit. Center two or three without inventing choices.",
+      "overflow": "Fit the agreed count. Move surplus into browse."
+    },
+    "interaction": {
+      "detail": "Open a profile, then return to the same set.",
+      "selection": "Keep selection separate from opening.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Preserve mood input per mode.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Shuffle once, keep unchanged keys.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Cover inside the native ratio. Caption on a scrim.",
+      "captions": "Overlay short names only.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Center one image with a width limit. Center two or three without inventing choices.",
+      "typical": "Use fill for discovery when emphasis is welcome. Use uniform for peers.",
+      "dense": "Fit the agreed count. Move surplus into browse.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "CollectionBrowser",
+    "experience": "browse",
+    "examples": [
+      "music",
+      "cinema",
+      "mealtable"
+    ],
+    "primary_content": "A library or shelf",
+    "primary_action": "Resume or explore",
+    "composition": {
+      "viewport": "Scrolling",
+      "navigation": "Reserve the main task in the global header. Keep search reachable. Put status, facets, sort and layout together in one responsive FilterBar.",
+      "density": "Comfortable",
+      "hierarchy": "Show one title and one result count. Remove repeated category labels and empty summaries. Keep the first result visible at phone height.",
+      "sparse_content": "Show one useful item and a next action. Center a short shelf.",
+      "overflow": "Scroll the collection, never squeeze a library into FitGrid."
+    },
+    "interaction": {
+      "detail": "Detail above the source shelf.",
+      "selection": "Retain active item while browsing.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Keep searches and notes by collection.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Reflow additions by stable ID.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Keep labels below images for scanning.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Show one useful item and a next action. Center a short shelf.",
+      "typical": "Lead with the active item and group related results.",
+      "dense": "Scroll the collection, never squeeze a library into FitGrid.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "MasterDetail",
+    "experience": "workspace",
+    "examples": [
+      "calendar",
+      "harness",
+      "gridiron"
+    ],
+    "primary_content": "A selected record with its context",
+    "primary_action": "Inspect or edit",
+    "composition": {
+      "viewport": "Split panes",
+      "navigation": "Persist the index on wide screens. Open detail as a sheet on narrow screens.",
+      "density": "Compact",
+      "hierarchy": "Keep the selected row visible.",
+      "sparse_content": "Select the only item when safe. Offer create on empty.",
+      "overflow": "Scroll panes independently."
+    },
+    "interaction": {
+      "detail": "Restore the originating row on Back.",
+      "selection": "One active record per pane.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Save edits per ID until explicitly discarded.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Move detail between panes without replaying the list.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Small thumbnails, labels outside.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Select the only item when safe. Offer create on empty.",
+      "typical": "Keep the selected row visible.",
+      "dense": "Scroll panes independently.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "ComparisonView",
+    "experience": "dashboard",
+    "examples": [
+      "football",
+      "gridiron"
+    ],
+    "primary_content": "Two or more peers",
+    "primary_action": "Compare and choose",
+    "composition": {
+      "viewport": "Bounded columns",
+      "navigation": "Keep scope and totals pinned.",
+      "density": "Compact",
+      "hierarchy": "Equal sizes and matching scales. Never promote one peer with fill.",
+      "sparse_content": "Keep the second slot available for selection.",
+      "overflow": "Stack labeled groups or scroll each list."
+    },
+    "interaction": {
+      "detail": "Inspect a player without clearing either side.",
+      "selection": "Preserve selected IDs through filtering.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Keep unsubmitted picks per comparison.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Update totals and preserve alignment.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Identical thumbnail crops and visible names.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Keep the second slot available for selection.",
+      "typical": "Equal sizes and matching scales. Never promote one peer with fill.",
+      "dense": "Stack labeled groups or scroll each list.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "ConversationWorkspace",
+    "experience": "conversational",
+    "examples": [
+      "harness"
+    ],
+    "primary_content": "A thread and its pending work",
+    "primary_action": "Reply or approve",
+    "composition": {
+      "viewport": "Contained",
+      "navigation": "Collapse the thread list into a sheet when constrained.",
+      "density": "Comfortable",
+      "hierarchy": "Keep the composer reachable above the keyboard.",
+      "sparse_content": "Show a useful prompt and an editable composer.",
+      "overflow": "Scroll messages. Follow new content only from the end."
+    },
+    "interaction": {
+      "detail": "Open tools alongside the thread or in a sheet.",
+      "selection": "Scope approvals to the active thread.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Keep drafts in memory by thread.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Stream in place without moving earlier messages.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Inline attachments open separately.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Show a useful prompt and an editable composer.",
+      "typical": "Keep the composer reachable above the keyboard.",
+      "dense": "Scroll messages. Follow new content only from the end.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "OperationalDashboard",
+    "experience": "dashboard",
+    "examples": [
+      "gridiron",
+      "football",
+      "calendar"
+    ],
+    "primary_content": "Metrics and actionable rows",
+    "primary_action": "Find and act on exceptions",
+    "composition": {
+      "viewport": "Scrolling",
+      "navigation": "Persistent navigation on wide screens. Sheet on compact screens.",
+      "density": "Dense",
+      "hierarchy": "Keep identity, status and primary action before secondary metrics.",
+      "sparse_content": "Use an honest empty reason and a clear filter action.",
+      "overflow": "Paginate large sets. Collapse tertiary columns first."
+    },
+    "interaction": {
+      "detail": "Open detail over the filtered list.",
+      "selection": "Show selection count and bulk action.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Keep filter, sort and page per route.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Reorder rows by ID. Avoid replaying unchanged metrics.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Identity thumbnails fall back to initials.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Use an honest empty reason and a clear filter action.",
+      "typical": "Keep identity, status and primary action before secondary metrics.",
+      "dense": "Paginate large sets. Collapse tertiary columns first.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "EditorialDetail",
+    "experience": "editorial",
+    "examples": [
+      "cellar",
+      "resort",
+      "mealtable"
+    ],
+    "primary_content": "A story, place or object",
+    "primary_action": "Read and save",
+    "composition": {
+      "viewport": "Scrolling",
+      "navigation": "Let navigation recede while reading.",
+      "density": "Generous",
+      "hierarchy": "Use project typography and one focal image.",
+      "sparse_content": "Let a single entry stand alone. Omit empty sections.",
+      "overflow": "Constrain reading width and let the page scroll."
+    },
+    "interaction": {
+      "detail": "Return to the same reading position.",
+      "selection": "Save independently from opening.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Retain notes by item.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Reveal media once. Keep prose still.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Contain product imagery. Put long captions below.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Let a single entry stand alone. Omit empty sections.",
+      "typical": "Use project typography and one focal image.",
+      "dense": "Constrain reading width and let the page scroll.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  },
+  {
+    "name": "GuidedFlow",
+    "experience": "workspace",
+    "examples": [
+      "mealtable",
+      "calendar"
+    ],
+    "primary_content": "A short ordered task",
+    "primary_action": "Complete the next valid step",
+    "composition": {
+      "viewport": "Scrolling",
+      "navigation": "Keep Back and progress visible.",
+      "density": "Comfortable",
+      "hierarchy": "One primary action for each step.",
+      "sparse_content": "Explain missing prerequisites and expose a recovery action.",
+      "overflow": "Scroll fields above a reserved action row."
+    },
+    "interaction": {
+      "detail": "Return to the previous step with inputs intact.",
+      "selection": "Retain valid choices on Back.",
+      "destructive_actions": "Offer undo for reversible changes. Confirm permanent loss.",
+      "progressive_disclosure": "Show secondary actions on demand with keyboard and touch access."
+    },
+    "continuity": {
+      "drafts": "Keep drafts until completion or confirmed discard.",
+      "filters": "Retain each scope until reset.",
+      "scroll": "Restore the originating context.",
+      "focus": "Return to the trigger or nearest surviving action."
+    },
+    "motion": {
+      "collection": "Use direction only for forward and back.",
+      "detail": "Keep Back predictable.",
+      "controls": "Use quiet feedback at the control.",
+      "interruption": "Newest intent wins. Skip motion when reduced."
+    },
+    "artwork": {
+      "fit": "Use images only when they clarify a choice.",
+      "captions": "Prefer visible text outside.",
+      "overlay_contrast": "Test focus and pressed states over black and white."
+    },
+    "states": {
+      "empty": "Explain why and give one useful next action.",
+      "sparse": "Explain missing prerequisites and expose a recovery action.",
+      "typical": "One primary action for each step.",
+      "dense": "Scroll fields above a reserved action row.",
+      "loading": "Reserve final geometry and announce progress.",
+      "error": "Keep valid content and offer retry."
+    }
+  }
+]

@@ -1,0 +1,1 @@
+All cover, travel, bottle, food and avatar illustrations are generated from local SVG shapes. The player uses original synthetic audio from docs/music.mjs. Film, music, whisky and device data are illustrative. Sports rosters and figures are for demonstration only. No external artwork or recordings are included.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fa6026"/><stop offset=".65" stop-color="#ffc471"/><stop offset="1" stop-color="#ec471e"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".69" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h400v400H0z"/>
+<circle fill="#fff2bd" cx="240" cy="160" r="88"/>
+<path fill="#fc8c39" d="M0 131L64 105 114 143 217 181 250 178 325 209 400 188V400H0"/>
+<path fill="#d75720" d="M0 167L35 155 68 163 103 190 137 187 209 212 286 204 327 168 371 164 400 143V400H0"/>
+<path fill="#963116" d="M0 157L52 184 90 212 150 236 241 254 335 205 400 182V400H0"/>
+<path fill="#49221d" d="M0 212L65 208 158 255 247 267 319 239 368 205 400 215V400H0"/>
+<path fill="#191f23" d="M0 218L102 257 163 282 213 293 310 269 354 237 400 225V400H0"/>
+<path fill="#f78b41" d="M124 278H301L225 290 263 301 197 313 280 331 153 358 252 400H75L49 363 217 330 155 315 244 301 209 290Z"/>
+<path filter="url(#grain)" opacity=".33" d="M0 0H400V400H0z"/>
+</svg>

@@ -1,0 +1,222 @@
+/* Collection controls inherit density, palette and timing from the nearest Ply root. */
+.ply-filter-bar,
+.ply-active-filters,
+.ply-selection-toolbar,
+.ply-feedback,
+.ply-undo[data-pending] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  gap: 8px;
+}
+.ply-filter-bar > input[type="search"] {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.ply .ply-filter-bar > .ply-sort,
+.ply .ply-sort {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.ply .ply-active-filters:empty {
+  display: none;
+}
+.ply-selection-toolbar,
+.ply-undo[data-pending] {
+  color: var(--ply-fg);
+  background: var(--ply-inset);
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--ply-line);
+  border-radius: var(--ply-radius);
+  font-size: 13px;
+}
+.ply-selection-toolbar > [role="status"],
+.ply-undo > [role="status"] {
+  flex: 1 1 110px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ply-undo:not([data-pending]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.ply-undo[data-floating="true"][data-pending] {
+  position: fixed;
+  z-index: 25;
+  inset: auto 0
+    calc(var(--ply-undo-offset, 16px) + env(safe-area-inset-bottom, 0px));
+  margin-inline: auto;
+  width: min(420px, calc(100vw - 24px));
+  background: var(--ply-panel);
+  box-shadow: 0 6px 22px #0002;
+}
+.ply-feedback {
+  font-size: 14px;
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+}
+.ply-feedback .ply-skeleton {
+  display: inline-block;
+  width: 30px;
+  height: 8px;
+  border-radius: 12px;
+}
+.ply-collection-state {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  align-content: center;
+  min-height: 112px;
+  padding: 16px 8px;
+  line-height: 1.5;
+  font-size: 14px;
+  color: var(--ply-muted);
+  overflow-wrap: anywhere;
+}
+.ply-collection-state > [role="status"] {
+  max-width: 36ch;
+  text-wrap: pretty;
+}
+.ply-grouped-list {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.ply-grouped-list :is(ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.ply-group-title {
+  color: var(--ply-muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin-block-end: 6px;
+}
+.ply-shelf {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--ply-shelf-min, 152px)), 1fr)
+  );
+  gap: var(--ply-shelf-gap, 14px);
+  min-width: 0;
+}
+.ply-shelf > * {
+  min-width: 0;
+}
+.ply-shelf[data-mode="rail"] {
+  grid-template-columns: none;
+  grid-auto-columns: min(88%, var(--ply-shelf-min, 152px));
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+.ply-shelf[data-mode="rail"] > * {
+  scroll-snap-align: start;
+}
+.ply-shelf[data-sparse="center"]:not([data-mode="rail"]):has(
+    > :last-child:nth-child(-n + 3)
+  ) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ply-shelf[data-sparse="center"]:not([data-mode="rail"]):has(
+    > :last-child:nth-child(-n + 3)
+  )
+  > * {
+  width: min(
+    43%,
+    var(--ply-sparse-width, calc(1.4 * var(--ply-shelf-min, 152px)))
+  );
+}
+.ply-shelf[data-sparse="center"]:not([data-mode="rail"]):has(> :only-child)
+  > :only-child {
+  width: min(
+    82%,
+    var(--ply-single-width, calc(1.75 * var(--ply-shelf-min, 152px)))
+  );
+}
+.ply
+  :is(
+    .ply-undo button,
+    .ply-filter-bar,
+    .ply-active-filters,
+    .ply-selection-toolbar,
+    .ply-shelf,
+    [data-ply-collection] > [data-state],
+    [data-ply-async-boundary] > [data-state]
+  )[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ply
+    :is(
+      .ply-undo[data-pending],
+      .ply-selection-toolbar,
+      .ply-collection-state,
+      .ply-feedback
+    ) {
+    animation: ply-in var(--ply-move) var(--ply-ease);
+  }
+}
+:is(.ply[data-motion="off"], .ply [data-motion="off"])
+  :is(.ply-undo, .ply-selection-toolbar, .ply-collection-state, .ply-feedback) {
+  animation: none;
+}
+@media (forced-colors: active) {
+  .ply-undo[data-pending],
+  .ply-selection-toolbar {
+    border-color: CanvasText;
+  }
+}
+
+/* Primary actions remain in the bar. A single set of fields moves between
+   the inline row and the existing modal sheet presentation. */
+.ply-filter-bar > [data-filter-trigger][hidden],
+.ply-filter-bar > dialog[data-filter-panel]:not([open]),
+.ply-filter-bar > [data-filter-panel][data-presentation="inline"] > :is(.ply-dialog-head,.ply-dialog-foot) {
+  display:none;
+}
+.ply-filter-bar > dialog[data-filter-panel][data-presentation="inline"][open] {
+  display:contents;
+  color:inherit;
+}
+.ply-filter-bar > [data-filter-panel] > .ply-dialog-body {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  min-width:0;
+  gap:var(--ply-filter-gap, 10px);
+}
+.ply-filter-bar > [data-filter-panel][data-presentation="inline"] > .ply-dialog-body {
+  padding:0;
+  overflow:visible;
+  flex:1 1 auto;
+}
+.ply-filter-bar > [data-filter-panel][data-presentation="sheet"] > .ply-dialog-body {
+  flex-direction:column;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:var(--ply-filter-sheet-gap, 18px);
+}
+.ply-filter-bar > [data-filter-panel][data-presentation="sheet"] > .ply-dialog-body > * {
+  flex-shrink:0;
+}
+.ply .ply-filter-bar > [data-filter-panel][data-side="bottom"] > .ply-dialog-head {
+  padding-top:16px;
+}

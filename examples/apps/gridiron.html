@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Gridiron · Ply HTML</title>
+    <link rel="stylesheet" href="../../dist/styles.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      main.ply-adaptive {
+        width: min(100%, 960px);
+        margin: auto;
+        padding: clamp(14px, 4vw, 48px);
+      }
+      header,
+      section h2,
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      header {
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 40px);
+        letter-spacing: -0.05em;
+        margin: 0;
+      }
+      h2 {
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        margin: 0;
+        padding: 14px;
+      }
+      output,
+      b {
+        font-variant-numeric: tabular-nums;
+      }
+      small,
+      p {
+        color: var(--ply-muted);
+      }
+      [data-ply-rail] {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        width: auto;
+      }
+      .ply-selection-columns {
+        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      section {
+        border: 1px solid var(--ply-line);
+        background: var(--ply-panel);
+        border-radius: 14px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      label {
+        padding: 12px;
+        border-top: 1px solid var(--ply-line);
+        cursor: pointer;
+      }
+      label:has(:checked) {
+        background: var(--ply-tint);
+      }
+      .ply-entity {
+        flex: 1;
+      }
+      input {
+        accent-color: var(--ply-accent);
+      }
+      [data-layout="narrow"] .ply-selection-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      [data-layout="wide"] section [data-ply-scroll] {
+        max-height: 58dvh;
+      }
+    </style>
+  </head>
+  <body class="ply" data-theme="light">
+    <div data-ply-viewport>
+      <div data-ply-shell>
+        <div
+          class="ply-workspace-main"
+          data-ply-scroll
+          aria-label="Trade workspace"
+          role="region"
+        >
+          <main
+            data-ply-adaptive='[{"name":"wide","minWidth":660},{"name":"narrow"}]'
+            style="height: auto"
+          >
+            <header>
+              <h1>Trade analyzer</h1>
+              <nav data-ply-rail aria-label="Roster filter">
+                <button
+                  class="ply-btn"
+                  data-destination="all"
+                  aria-current="page"
+                >
+                  Roster</button
+                ><button class="ply-btn" data-destination="selected">
+                  Selected
+                </button>
+              </nav>
+            </header>
+            <p>Choose players from each team to compare projected points.</p>
+            <div data-ply-board><div class="ply-selection-columns"></div></div>
+            <p role="status" id="difference"></p>
+            <div data-ply-selection role="group" aria-label="Trade selection">
+              <span data-count-label role="status"></span
+              ><button class="ply-btn" data-clear-selection id="reset">
+                Clear selections
+              </button>
+            </div>
+            <div id="recovery"></div>
+            <div data-ply-actions role="group" aria-label="Trade actions">
+              <button
+                class="ply-btn"
+                data-pane-toggle
+                aria-controls="trade-notes"
+              >
+                Trade notes
+              </button>
+            </div>
+          </main>
+        </div>
+        <dialog
+          id="trade-notes"
+          aria-label="Trade notes"
+          data-ply-detail
+          data-side="end"
+          data-panel="end"
+          data-collapsible
+          data-collapse-at="1050"
+        >
+          <div class="ply-dialog-head">
+            <h2>Trade notes</h2>
+            <button data-pane-close class="ply-btn" aria-label="Close">
+              ×
+            </button>
+          </div>
+          <div class="ply-dialog-body">
+            <div class="ply-workspace-inner">
+              <label for="notes">Trade rationale</label
+              ><textarea
+                id="notes"
+                rows="6"
+                class="ply-input"
+                placeholder="What would this deal change?"
+              ></textarea>
+              <p>Private to this preview. Reloading clears your notes.</p>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
+    <script src="../../dist/ply.global.js"></script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      document.body.dataset.motion = params.get("motion") || "on";
+      document.body.dataset.plySize = params.get("size") || "md";
+      const groups = [
+        [
+          "Portland",
+          ["Avery Jones", "WR", 18.4],
+          ["Jules Casey", "QB", 21.8],
+          ["Cole Ford", "TE", 9.8],
+          ["Alex Brooks", "RB", 16.5],
+        ],
+        [
+          "Chicago",
+          ["Dean Brooks", "QB", 20.1],
+          ["Cam Moore", "WR", 14.6],
+          ["Sam Reid", "RB", 12.2],
+          ["Kai Moss", "TE", 10.8],
+        ],
+      ];
+      const board = document.querySelector("[data-ply-board]");
+      let filter = "all";
+      for (const [team, ...rows] of groups) {
+        const group = document.createElement("section");
+        group.dataset.selectionGroup = "";
+        group.innerHTML =
+          "<h2>" +
+          team +
+          '<output aria-label="' +
+          team +
+          ' points"></output></h2><div role="region" aria-label="' +
+          team +
+          ' players" data-ply-scroll></div><p hidden>No players selected</p>';
+        rows.forEach(([name, pos, amount], i) => {
+          const label = document.createElement("label");
+          label.innerHTML =
+            '<input type="checkbox" data-amount="' +
+            amount +
+            '" value="' +
+            name +
+            '" ' +
+            (i === 0 ? "checked" : "") +
+            '><span data-ply-entity><span aria-hidden="true" data-ply-avatar="' +
+            name +
+            '"></span><span class="ply-entity-text"><span>' +
+            name +
+            "</span><small>" +
+            pos +
+            "</small></span></span><b>" +
+            amount +
+            "</b>";
+          group.querySelector("div").append(label);
+        });
+        board.firstChild.append(group);
+      }
+      function refresh() {
+        for (const section of board.querySelectorAll("section")) {
+          for (const row of section.querySelectorAll("label"))
+            row.hidden =
+              filter === "selected" && !row.querySelector("input").checked;
+          section.querySelector("p").hidden = !!section.querySelector(
+            "label:not([hidden])",
+          );
+        }
+      }
+      document.addEventListener("ply:navigate", (e) => {
+        filter = e.detail;
+        refresh();
+      });
+      const toolbar = document.querySelector("[data-ply-selection]"),
+        undo = Ply.createUndo();
+      Ply.UndoAction(document.querySelector("#recovery"), undo);
+      board.addEventListener("ply:selection", (e) => {
+        const [a, b] = e.detail.totals;
+        toolbar.dataset.selected = String(e.detail.selected.length);
+        document.querySelector("#difference").textContent =
+          Math.abs(a - b).toFixed(1) + " point difference";
+        const focused = document.activeElement;
+        const after = board.contains(focused)
+          ? Ply.collectionFocus(focused, board, "input[type=checkbox]", () =>
+              document.querySelector("[aria-current]"),
+            )
+          : null;
+        refresh();
+        after?.();
+      });
+      toolbar.addEventListener("ply:clear-selection", () => {
+        const previous = Array.from(board.querySelectorAll("input:checked"));
+        undo.offer("Selection cleared", () => {
+          previous.forEach((input) => (input.checked = true));
+          board.dispatchEvent(new Event("change"));
+          document.querySelector("#reset").focus();
+        });
+        document.querySelector("#recovery button").focus();
+        board.querySelectorAll("input").forEach((el) => (el.checked = false));
+        board.dispatchEvent(new Event("change"));
+      });
+      const dispose = Ply.mount(document);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+.cinema {
+  --ply-bg: #101118;
+  --ply-panel: #22232a;
+  --ply-inset: #303139;
+  --ply-line: #ffffff24;
+  --ply-muted: #b9b9c5;
+  --ply-fg: #f7f7f8;
+  --ply-accent: #ffda83;
+  --ply-on-solid: #191817;
+  --ply-solid: var(--ply-accent);
+  --ply-radius: clamp(10px, 1.15vw, 20px);
+  --ply-tint: #37322b;
+  --ply-dock-margin: clamp(10px, 3.2dvh, 36px);
+  --cn-side: clamp(16px, 4vw, 84px);
+  color: var(--ply-fg);
+  background:
+    radial-gradient(ellipse at 56% 36%, #222430, transparent 65%), #0c0d13;
+}
+.cinema:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.32;
+  background-image:
+    radial-gradient(1px 1px at 32% 16%, #fff7cf, transparent),
+    radial-gradient(1px 1px at 7% 82%, #fff7cf, transparent),
+    radial-gradient(1px 1px at 75% 58%, #c5dbff, transparent);
+  background-size:
+    151px 173px,
+    97px 131px,
+    239px 143px;
+}
+.cinema .ply-dock {
+  border: 1px solid var(--ply-line);
+  box-shadow:
+    inset 0 1px #ffffff06,
+    0 12px 50px #0005;
+  --ply-hit: 42px;
+}
+.cinema .cn-brand,
+.cinema .cn-search {
+  grid-row: 2;
+  align-self: center;
+  z-index: 2;
+}
+.cn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  margin-left: var(--cn-side);
+  font-size: 18px;
+  font-weight: 720;
+  letter-spacing: -0.045em;
+}
+.cn-brand b {
+  color: var(--ply-muted);
+  font-weight: 440;
+}
+.cn-brand svg.lucide {
+  color: var(--ply-accent);
+  font-size: 24px;
+}
+.cinema .cn-search {
+  justify-self: end;
+  margin-right: var(--cn-side);
+  border: 1px solid var(--ply-line);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  background: #ffffff09;
+}
+.cinema .cn-search svg {
+  width: 20px;
+  height: 20px;
+}
+.cinema .cn-switch {
+  padding: 4px;
+}
+.cinema .cn-switch .ply-segments {
+  background: transparent;
+  border-radius: 100px;
+}
+.cinema .cn-switch .ply-segments label {
+  min-width: 96px;
+  color: var(--ply-muted);
+  border-radius: 100px;
+  padding-inline: 18px;
+  font-weight: 560;
+}
+.cinema .cn-switch .ply-indicator,
+.cinema .cn-switch .ply-segments:not([data-ready]) label:has(:checked) {
+  background: var(--ply-solid);
+  border-radius: 100px;
+}
+.cinema .cn-switch label:has(:checked) {
+  color: var(--ply-on-solid);
+}
+.cinema .cn-stage {
+  padding: 0 var(--cn-side);
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.cn-stage .ply-art {
+  box-shadow:
+    0 18px 46px #0005,
+    0 2px 6px #0006;
+}
+.cn-stage .ply-artwork-open {
+  box-shadow: inset 0 0 0 1px #ffffff24;
+}
+.cn-stage .ply-artwork-actions {
+  inset-block-start: 9px;
+  inset-inline-end: 9px;
+}
+.cinema .cn-bookmark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.cinema .cn-bookmark svg {
+  width: 17px;
+  height: 17px;
+}
+.cn-actions .ply-btn {
+  font-size: 14px;
+  gap: 9px;
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+.cinema .ply-compose-launch .ply-btn {
+  background: var(--ply-accent);
+  color: #201909;
+  font-weight: 630;
+}
+.cinema .cn-tray {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 5px;
+  margin-block-end: max(20px, 5dvh);
+}
+.cinema .cn-tray .cn-actions {
+  align-self: stretch;
+  max-width: 100%;
+}
+.cinema .cn-tray .cn-note {
+  font-size: 12px;
+  max-width: 78vw;
+  align-self: center;
+}
+.cn-collection {
+  padding-inline: 4px;
+}
+.cn-shelf {
+  --ply-sparse-width: min(30dvh, 275px);
+  --ply-single-width: min(34dvh, 325px);
+  margin-block: auto;
+  padding: 8px 5px 20px;
+}
+.cn-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 0 24px;
+}
+.cn-detail {
+  max-width: min(260px, 30dvh);
+  margin: auto;
+  text-align: center;
+}
+.cn-detail p {
+  margin-top: 15px;
+}
+.cn-detail small {
+  color: var(--ply-muted);
+}
+.cinema .ply-dialog {
+  --ply-radius: 12px;
+}
+@media (max-width: 760px) {
+  .cn-brand span {
+    display: none;
+  }
+  .cinema .cn-switch .ply-segments label {
+    padding-inline: 12px;
+    min-width: 78px;
+  }
+  .cn-actions .ply-btn {
+    padding-inline: 13px;
+  }
+  .cinema .ply-dock {
+    --ply-hit: 40px;
+  }
+  .cinema .cn-search {
+    width: 40px;
+    height: 40px;
+  }
+  .cn-shelf {
+    gap: 13px;
+  }
+  .cn-tools h1 {
+    font-size: 21px;
+  }
+}
+@media (max-height: 510px) {
+  .cinema {
+    --ply-dock-margin: 7px;
+  }
+  .cinema .cn-tray {
+    margin-block-end: 8px;
+  }
+  .cinema .ply-dock {
+    --ply-hit: 33px;
+    padding: 3px;
+  }
+  .cinema .cn-search {
+    width: 36px;
+    height: 36px;
+  }
+  .cn-brand span {
+    display: none;
+  }
+  .cinema .cn-stage {
+    padding-inline: 16px;
+  }
+}
+@media (max-height: 310px) {
+  .cinema:has(.ply-composer) :is(.cn-switch, .cn-brand, .cn-search) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.cn-summary {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ply-muted);
+  padding: 0 0 12px;
+}
+.cinema[data-immersive="false"] .cn-tray {
+  margin-bottom: 10px;
+}
+.cn-stage .ply-artwork {
+  container-type: inline-size;
+}
+@container (width < 88px) {
+  .cn-stage .ply-artwork-actions {
+    display: none;
+  }
+}
+.cn-actions .ply-composer textarea:focus-visible {
+  outline: none;
+}
+.cinema .cn-actions:has(textarea:focus-visible) {
+  outline: 2px solid var(--ply-accent);
+  outline-offset: 2px;
+}
+@media (max-height: 350px) {
+  .cinema .cn-summary {
+    display: none;
+  }
+}
+
+.cn-collection .ply-scroll-content {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.cn-collection .ply-collection-state {
+  margin-block: auto;
+}
+
+@media (max-width: 560px) {
+  .cn-tools {
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+  .cn-tools h1 {
+    flex-basis: 100%;
+  }
+  .cn-tools .ply-sort {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .cinema .cn-tools .ply-sort {
+    flex: 1 1 100px;
+  }
+}

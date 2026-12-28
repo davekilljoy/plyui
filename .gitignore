@@ -1,0 +1,17 @@
+node_modules/
+output/
+dist/
+*.tgz
+.env*
+.DS_Store
+*.log
+index.html
+!examples/apps/index.html
+Ply UI.html
+docs/view.js
+docs/inter.woff2
+docs/sample.wav
+examples/apps/apps.js
+examples/apps/apps.css
+examples/apps/assets/
+examples/apps/licenses.txt

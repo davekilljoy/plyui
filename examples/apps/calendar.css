@@ -1,0 +1,150 @@
+.tempo {
+  --ply-bg: white;
+  --ply-accent: #5045d5;
+  --ply-muted: #686980;
+  --ply-line: #e8e8f0;
+  --ply-inset: #f3f3f8;
+  --ply-calendar-hour: max(68px, calc((100dvh - 174px) / 10));
+  --ply-fg: #1e2134;
+  --ply-bad: #cb4437;
+  background: white;
+  min-height: 100dvh;
+}
+.tempo .ply-workspace {
+  min-height: 100dvh;
+  height: auto;
+}
+.tempo .ply-workspace-panel {
+  background: #f9f9fc;
+}
+.tempo .ply-workspace-panel .ply-workspace-inner {
+  padding: 22px;
+}
+.word {
+  font-size: 24px;
+  font-weight: 680;
+  letter-spacing: -0.055em;
+}
+.word svg {
+  color: var(--ply-accent);
+}
+.tempo .ply-month {
+  margin: 46px 0 30px;
+}
+.tempo .ply-workspace-sheet .ply-month {
+  margin-top: 16px;
+}
+.tempo h2 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.filters {
+  margin: 12px 0;
+}
+.filters .ply-choice {
+  font-size: 14px;
+  gap: 12px;
+}
+.filters > div {
+  --ply-accent: var(--ply-event-edge);
+}
+.identity {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--ply-line);
+  font-weight: 550;
+}
+.identity span {
+  background: #e8e3fe;
+  color: #523d8c;
+  border-radius: 50%;
+  padding: 9px;
+  font-size: 12px;
+}
+.planner {
+  min-width: 0;
+}
+.tempo header {
+  padding: 0 3%;
+  height: 86px;
+  gap: 16px;
+}
+.tempo header h1 {
+  font-size: 28px;
+}
+.tempo .arrows {
+  gap: 0;
+}
+.views .ply-segments label {
+  padding-inline: 12px;
+}
+.tempo [data-color="0"] {
+  --ply-event-edge: #7664df;
+  --ply-event-bg: #ece9ff;
+  --ply-event-fg: #443291;
+}
+.tempo [data-color="1"] {
+  --ply-event-edge: #df8b42;
+  --ply-event-bg: #ffefdc;
+  --ply-event-fg: #8d480d;
+}
+.tempo [data-color="2"] {
+  --ply-event-edge: #3687dd;
+  --ply-event-bg: #e2f0ff;
+  --ply-event-fg: #225389;
+}
+.tempo [data-color="3"] {
+  --ply-event-edge: #2e9c7e;
+  --ply-event-bg: #dff5ec;
+  --ply-event-fg: #175e4b;
+}
+.tempo .ply-dialog form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tempo .ply-dialog p {
+  margin: 12px 0;
+}
+@media (max-width: 1160px) {
+  .tempo header {
+    gap: 8px;
+  }
+}
+@media (max-width: 820px) {
+  .views {
+    display: none;
+  }
+  .tempo header {
+    height: auto;
+    padding: 22px 5% 15px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tempo header h1 {
+    font-size: 24px;
+    flex-basis: calc(100% - 120px);
+  }
+  .tempo .arrows {
+    order: -1;
+  }
+  .tempo header h1 {
+    order: -2;
+  }
+  .tempo .create {
+    margin-left: auto;
+  }
+  .tempo .ply-dialog h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 365px) {
+  .tempo header h1 {
+    font-size: 20px;
+  }
+  .tempo .create span {
+    display: none;
+  }
+}
+.tempo .tempo-tools{max-width:min(30%,235px)}
+@media(max-width:820px){.tempo .tempo-tools{max-width:38%}}
