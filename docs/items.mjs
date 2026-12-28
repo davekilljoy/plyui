@@ -1000,7 +1000,7 @@ for (const [id, name, glyph, note, tags] of [
     "artwork-card",
     "Artwork card",
     "Image",
-    "Use zoomLabel for in-place inspection or onOpen for navigation. Keep overlay actions independent.",
+    "Set zoomLabel to make the image itself interactive. Tap or click to zoom, scroll to pan and press Escape to reset. Use onOpen for navigation.",
     "ArtworkCard poster image skeleton fallback caption zoom inspect pan",
   ],
   [

@@ -180,11 +180,9 @@ export function ArtworkCard({
   zoomLabel?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const inspect = !!zoomLabel && !onOpen;
+  const inspect = onOpen ? undefined : zoomLabel;
   useLayoutEffect(() => {
-    if (root.current && toggle.current)
-      return bindArtworkZoom(root.current, toggle.current);
+    if (root.current && inspect) return bindArtworkZoom(root.current, inspect);
   }, [src, inspect]);
   return (
     <div ref={root} className={"ply-artwork " + className}>
@@ -197,11 +195,6 @@ export function ArtworkCard({
         fallback={fallback}
         glow={glow === "ambient" ? true : glow}
       />
-      {inspect && (
-        <button ref={toggle} type="button" className="ply-btn ply-zoom-toggle">
-          {zoomLabel}
-        </button>
-      )}
       {onOpen && (
         <button
           type="button"

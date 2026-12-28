@@ -50,7 +50,7 @@ import {
   Field,
   formatDay,
   shiftDate,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import {
   CalendarDays,
   Bookmark,

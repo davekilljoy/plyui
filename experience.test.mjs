@@ -159,7 +159,11 @@ for (const engine of [chromium, webkit, firefox]) {
     await picker.press("Enter");
     assert.equal(await root.locator("output").innerText(), "Daylight");
     await p.selectOption(".lab-picker", "artwork-card");
-    const zoom = root.getByRole("button", { name: "Zoom", exact: true });
+    const zoom = root.getByRole("button", { name: "Zoom Night ferry", exact: true });
+    assert.deepEqual(await root.locator(".ply-artwork button").allTextContents(), ["Save"]);
+    await root.getByRole("button", {name:"Save",exact:true}).click();
+    await root.getByRole("button", {name:"Saved",exact:true}).waitFor();
+    assert.equal(await zoom.getAttribute("aria-pressed"), "false");
     await zoom.click();
     assert.equal(await zoom.getAttribute("aria-pressed"), "true");
     assert(
@@ -168,6 +172,10 @@ for (const engine of [chromium, webkit, firefox]) {
         .evaluate((el) => el.scrollWidth >= el.clientWidth * 1.9),
     );
     await zoom.press("Escape");
+    assert.equal(await zoom.getAttribute("aria-pressed"), "false");
+    await zoom.press("Space");
+    assert.equal(await zoom.getAttribute("aria-pressed"), "true");
+    await zoom.press("Enter");
     assert.equal(await zoom.getAttribute("aria-pressed"), "false");
     await root.getByLabel("Missing artwork").check();
     await root.getByText("Artwork unavailable").waitFor();
@@ -189,6 +197,44 @@ for (const engine of [chromium, webkit, firefox]) {
     );
     await cinema.getByRole("button", { name: "Set a mood" }).click();
     await cinema.getByRole("textbox", { name: "Movie mood" }).waitFor();
+    // The HTML renderer uses the image as its only target, even after remount.
+    await p.goto("about:blank");
+    await p.setContent(`<main class="ply" style="width:200px">
+      <div data-ply-artwork data-zoom-label="Zoom"><img alt="Cover"></div>
+      <div data-ply-artwork data-zoom-label="Zoom"><img alt="Poster">
+        <button class="ply-artwork-open">Details</button>
+      </div>
+    </main>`);
+    await p.addStyleTag({ path: "dist/styles.css" });
+    await p.addScriptTag({ path: "dist/ply.global.js" });
+    const svg = "data:image/svg+xml;base64," + readFileSync("docs/night.svg", "base64");
+    await p.evaluate((src) => {
+      for (const image of document.images) image.src = src;
+      window.dispose = Ply.mount(document.querySelector("main"));
+    }, svg);
+    const cover = p.getByRole("button", { name: "Zoom Cover" });
+    await cover.waitFor();
+    assert.equal(await p.locator(".ply-art-inspect").count(), 1);
+    assert.equal(await p.locator("button").count(), 1);
+    await cover.tap();
+    assert.equal(await cover.getAttribute("aria-pressed"), "true");
+    await cover.press("ArrowLeft");
+    assert(await cover.evaluate((el) => el.scrollLeft < el.clientWidth / 2));
+    await cover.tap();
+    assert.equal(await cover.getAttribute("aria-pressed"), "false");
+    await cover.tap();
+    await p.locator("img").first().evaluate((el) => { el.src = "data:,"; });
+    await p.locator(".ply-image-error").first().waitFor();
+    assert.equal(await cover.count(), 0);
+    await p.locator("img").first().evaluate((el, src) => { el.src = src; }, svg);
+    await cover.waitFor();
+    assert.equal(await cover.getAttribute("aria-pressed"), "false");
+    await p.evaluate(() => window.dispose());
+    assert.equal(await p.locator(".ply-art-inspect").count(), 0);
+    await p.evaluate(() => { window.dispose = Ply.mount(document.querySelector("main")); });
+    await cover.tap();
+    assert.equal(await cover.getAttribute("aria-pressed"), "true");
+    await p.evaluate(() => window.dispose());
     assert.deepEqual(errors, []);
     console.log(
       engine.name(),

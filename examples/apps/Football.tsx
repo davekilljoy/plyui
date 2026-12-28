@@ -10,7 +10,7 @@ import {
   DataTable,
   type DataColumn,
   AnimatedNumber,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import { Radio, Trophy } from "lucide-react";
 import "./football.css";
 const teams = ["Thunderbirds", "Night Wolves"];

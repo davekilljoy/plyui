@@ -159,12 +159,7 @@ export function ArtworkCard(el: HTMLElement) {
     const label = el.dataset.zoomLabel;
     let stopZoom: (() => void) | undefined;
     if (label && !el.querySelector(".ply-artwork-open")) {
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "ply-btn ply-zoom-toggle";
-      toggle.textContent = label;
-      fig.append(toggle);
-      stopZoom = bindArtworkZoom(el, toggle);
+      stopZoom = bindArtworkZoom(el, label);
     }
     return () => {
       stopZoom?.();

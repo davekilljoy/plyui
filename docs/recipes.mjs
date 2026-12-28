@@ -291,8 +291,8 @@ export function recipe(id) {
   const [state, view] = Array.isArray(snippets[id])
     ? snippets[id]
     : ["", snippets[id]];
-  return `import * as UI from '@projects/ply-ui/react'
- import '@projects/ply-ui/styles.css'
+  return `import * as UI from '@davekilljoy/plyui/react'
+ import '@davekilljoy/plyui/styles.css'
  ${state.includes("useRef") ? "import {useRef,useState} from 'react'" : state.includes("useId") ? "import {useId} from 'react'" : state.includes("useState") ? "import {useState} from 'react'" : ""}
  export default function Example(){${state};
  return (${view})}`;

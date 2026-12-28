@@ -19,7 +19,7 @@ import {
   Checkbox,
   Field,
   Select,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import { Plus, ListFilter, MapPin, CalendarDays, Clock3 } from "lucide-react";
 import "./calendar.css";
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);

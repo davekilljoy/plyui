@@ -18,7 +18,7 @@ import {
   type PatchFile,
   Disclosure,
   Badge,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import {
   PanelLeft,
   GitBranch,

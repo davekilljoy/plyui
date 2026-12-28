@@ -25,7 +25,7 @@ import {
   Entity,
   ScrollArea,
   ImageFrame,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import {
   Shuffle,
   Search,

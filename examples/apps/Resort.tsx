@@ -11,7 +11,7 @@ import {
   ActionBar,
   LayoutGroup,
   TransitionImage,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import {
   ArrowUpRight,
   Sun,

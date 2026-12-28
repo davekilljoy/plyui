@@ -122,10 +122,10 @@ const catalog = {
   experiences,
   compositions:JSON.parse(read("docs/compositions.json","utf8")),
   apps,
-  name: "@projects/ply-ui",
+  name: "@davekilljoy/plyui",
   version: JSON.parse(read("package.json")).version,
   usage:
-    "Use the react field with @projects/ply-ui/react inside Ply. Items marked reactOnly require React. For HTML recipes import styles.css and * as ui from @projects/ply-ui. Wrap in .ply. Set root to your preview container, insert the HTML, call const dispose = ui.mount(root), then run setup. Dispose on unmount. Use unique IDs and radio names. Setup handlers demonstrate local behavior. Wire them to your app.",
+    "Use the react field with @davekilljoy/plyui/react inside Ply. Items marked reactOnly require React. For HTML recipes import styles.css and * as ui from @davekilljoy/plyui. Wrap in .ply. Set root to your preview container, insert the HTML, call const dispose = ui.mount(root), then run setup. Dispose on unmount. Use unique IDs and radio names. Setup handlers demonstrate local behavior. Wire them to your app.",
   items,
 };
 write("catalog.json", JSON.stringify(catalog, null, 2));
@@ -163,7 +163,7 @@ const examples = order
       '">\n' +
       x.html +
       "</section>\n" +
-      ('\n<script type="module">\nimport * as ui from "@projects/ply-ui"\n// Import @projects/ply-ui/styles.css in your app entry point.\nconst root = document.getElementById("example-' +
+      ('\n<script type="module">\nimport * as ui from "@davekilljoy/plyui"\n// Import @davekilljoy/plyui/styles.css in your app entry point.\nconst root = document.getElementById("example-' +
         x.id +
         '")\nconst dispose = ui.mount(root)\n' +
         x.setup +
@@ -211,9 +211,9 @@ return `<details><summary>${experience[0].toUpperCase()+experience.slice(1)}</su
 <footer class="end"><a href="#top">Back to top</a><a href="README.md">Integration notes</a><a href="catalog.json">JSON catalog</a></footer></div></main>
 <dialog class="ply-dialog ply-surface" id="install" aria-labelledby="start">${dialogHead("Use Ply UI", "start")}<div class="ply-dialog-body">
 <p>From your web project, install the local package.</p><pre>npm install "../plyui"</pre>
-<p>For React 19, import { Ply } from @projects/ply-ui/react and wrap the examples in &lt;Ply&gt;. Code shows typed components first. The composition generator uses React. Test the HTML bundle in <a href="examples/apps/cinema.html">Cinema</a> or <a href="examples/apps/gridiron.html">Gridiron</a>. Each available HTML version has its own source tab.</p><p>For plain HTML, import the styles and mount once on a container with the <code>ply</code> class. Keep the cleanup function for unmount.</p>
-<pre>import '@projects/ply-ui/styles.css'
-import * as ui from '@projects/ply-ui'
+<p>For React 19, import { Ply } from @davekilljoy/plyui/react and wrap the examples in &lt;Ply&gt;. Code shows typed components first. The composition generator uses React. Test the HTML bundle in <a href="examples/apps/cinema.html">Cinema</a> or <a href="examples/apps/gridiron.html">Gridiron</a>. Each available HTML version has its own source tab.</p><p>For plain HTML, import the styles and mount once on a container with the <code>ply</code> class. Keep the cleanup function for unmount.</p>
+<pre>import '@davekilljoy/plyui/styles.css'
+import * as ui from '@davekilljoy/plyui'
 const root = document.querySelector('.ply')
 const dispose = ui.mount(root)</pre>
 <p>Open Code on any example for its markup and behavior. Replace demo handlers, IDs and assets for your app.</p>

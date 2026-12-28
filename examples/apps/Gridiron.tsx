@@ -33,7 +33,7 @@ import {
   type TableQuery,
   useViewState,
   useSurfaceStack,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import {
   Users,
   Swords,

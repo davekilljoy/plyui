@@ -24,7 +24,7 @@ import {
   ImageFrame,
   Dialog,
   Surface,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import bottleArt from "./assets/harbour.svg";
 import records from "./ledger.json";
 import "./cellar.css";

@@ -33,8 +33,8 @@ Try [image transitions](http://127.0.0.1:18446/#transitions), [flourishes](http:
 ### React
 
 ```tsx
-import { Button, TransitionImage } from '@projects/ply-ui/react'
-import '@projects/ply-ui/styles.css'
+import { Button, TransitionImage } from '@davekilljoy/plyui/react'
+import '@davekilljoy/plyui/styles.css'
 
 // Inside a Ply root, with index controlled by the application
 <TransitionImage images={covers} index={index} effect="flute" />
@@ -46,8 +46,8 @@ Each cover is an object with src and alt. Use loaded images that the browser per
 ### Native DOM
 
 ```js
-import { core, reveal, stopEffects } from '@projects/ply-ui/core'
-import '@projects/ply-ui/core.css'
+import { core, reveal, stopEffects } from '@davekilljoy/plyui/core'
+import '@davekilljoy/plyui/core.css'
 
 const dispose = core(root)
 const stage = root.querySelector('.ply-transition')

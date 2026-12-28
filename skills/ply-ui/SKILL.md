@@ -17,7 +17,7 @@ Use a checkout of [Ply UI](https://github.com/davekilljoy/plyui) that matches th
 
 - Put the primary action in the header. Let search collapse to a labelled button when space is tight. Combine related filters and keep sorting and view options together. Check how soon the user reaches real content on a phone.
 - Prefer the library's type, spacing, color tokens and focus styles. Keep domain data, labels and actions in the consuming app. For a missing reusable behavior, extend the shared component with a documented API and a test.
-- React apps import `@projects/ply-ui/styles.css` and use `Ply` from `@projects/ply-ui/react`. For a new example, use the plan format in README.md and `node compose.mjs create plan.json new-folder` after building. Verify with `node compose.mjs verify plan.json new-folder`.
+- React apps import `@davekilljoy/plyui/styles.css` and use `Ply` from `@davekilljoy/plyui/react`. For a new example, use the plan format in README.md and `node compose.mjs create plan.json new-folder` after building. Verify with `node compose.mjs verify plan.json new-folder`.
 - In HTML, wrap the recipe in `.ply`, mount the stable root once, then run setup. Scope IDs and radio groups. Dispose listeners before replacement. Connect sample callbacks to real app actions. Render untrusted values as text.
 - Keep filtering and detail routes shareable when the app supports URLs. Restore focus and scroll after returning. Follow [motion guidance](../../MOTION.md) and respect reduced motion.
 

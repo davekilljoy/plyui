@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
-import { Ply } from "@projects/ply-ui/react";
-import "@projects/ply-ui/styles.css";
+import { Ply } from "@davekilljoy/plyui/react";
+import "@davekilljoy/plyui/styles.css";
 import "./base.css";
 import Music from "./Music";
 import Calendar from "./Calendar";

@@ -340,8 +340,12 @@
 [data-motion="off"] .ply-fit-grid[data-arrangement] > .ply-artwork {
   animation: none;
 }
-.ply-art-inspect img {
-  cursor: zoom-in;
+.ply-art-inspect {
+  cursor: pointer;
+}
+.ply-art-inspect:focus-visible {
+  outline: 3px solid var(--ply-accent);
+  outline-offset: -3px;
 }
 .ply-art.ply-art-zoomed {
   overflow: auto;
@@ -354,17 +358,30 @@
   height: 200%;
   max-width: none;
   max-height: none;
-  cursor: zoom-out;
+  cursor: pointer;
 }
-.ply-artwork .ply-zoom-toggle {
-  display: flex;
-  margin: 10px auto 0;
+.ply-image-frame:has(> .ply-art-inspect) {
+  position: relative;
 }
-.ply-artwork .ply-zoom-toggle[aria-pressed="true"] {
-  background: var(--ply-tint);
-  color: var(--ply-accent);
+@media (hover: hover) and (pointer: fine) {
+  .ply-image-frame:has(> .ply-art-inspect:hover)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(50% - 16px);
+    inset-inline-end: 10px;
+    pointer-events: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(white, white) center / 14px 2px no-repeat,
+      linear-gradient(white, white) center / 2px 14px no-repeat, rgb(0 0 0 / 68%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 36%);
+  }
+  .ply-image-frame:has(> .ply-art-zoomed:hover)::after {
+    background-size: 14px 2px, 0 0;
+  }
 }
-.ply-artwork:has(.ply-zoom-toggle) > .ply-artwork-caption {
+.ply-artwork:has(.ply-art-inspect) > .ply-artwork-caption {
   display:block;
   position:static;
   padding:6px 0;

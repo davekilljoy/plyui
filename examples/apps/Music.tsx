@@ -14,7 +14,7 @@ import {
   LayoutGroup,
   TransitionImage,
   RadioGroup,
-} from "@projects/ply-ui/react";
+} from "@davekilljoy/plyui/react";
 import {
   Play,
   Pause,

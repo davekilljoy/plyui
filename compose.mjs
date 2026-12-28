@@ -46,8 +46,8 @@ function generate(plan) {
     const name = "Block" + i;
     const file = name + "-" + entry.id;
     const react = entry.react
-      .replaceAll("@projects/ply-ui/react", "./ply/react.js")
-      .replaceAll("@projects/ply-ui/styles.css", "./ply/styles.css");
+      .replaceAll("@davekilljoy/plyui/react", "./ply/react.js")
+      .replaceAll("@davekilljoy/plyui/styles.css", "./ply/styles.css");
     put(file + ".tsx", react);
     sources.push(`import ${name} from './${file}'`);
     views.push(
